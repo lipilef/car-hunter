@@ -15,13 +15,14 @@ O app em [`app/`](../app/) é um **PWA estático zero-build** que já funciona 1
 ## 1. Subir no Cloudflare Pages (2 minutos)
 
 1. No dashboard do Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**.
-2. Selecione o repositório `car-hunter-rs`.
+2. Selecione o repositório **`lipilef/car-hunter`**.
 3. Configure o build:
    - **Framework preset:** `None`
    - **Build command:** *(deixe vazio)*
    - **Build output directory:** `app`
 4. Clique em **Save and Deploy**.
-   - O Cloudflare detecta automaticamente a pasta `functions/` na raiz e publica `/api/identify`, `/api/plate` e `/api/cars` junto com o PWA.
+   - O Cloudflare detecta automaticamente a pasta `functions/` na raiz e publica `/api/health`, `/api/identify`, `/api/plate` e `/api/cars` junto com o PWA (e aplica `app/_headers`).
+5. **Verificação rápida pós-deploy:** abra `https://<seu-projeto>.pages.dev/api/health` — deve retornar JSON com `ok: true` e mostrar quais bindings/secrets estão ativos (`d1Connected`, `geminiConfigured`, `plateApiConfigured`, `writeProtected`). A aba **Config** do próprio app também mostra esse status automaticamente!
 
 ## 2. Conectar banco Cloudflare D1 (opcional — sincronizar carros salvos + cache de placas)
 

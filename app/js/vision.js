@@ -25,18 +25,55 @@ Regras:
 - Se for foto de print de anúncio, extraia askingPrice como número inteiro (ex: 54900) e storeName.
 - Se não houver placa legível, retorne plate como "".`;
 
+function loadImageFallback(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Não foi possível ler o arquivo de imagem."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Formato de imagem não suportado pelo navegador."));
+      img.onload = () => resolve(img);
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export async function compressImageToBase64(file, maxDim = 1024, quality = 0.82) {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
-  const width = Math.max(1, Math.round(bitmap.width * scale));
-  const height = Math.max(1, Math.round(bitmap.height * scale));
+  let source;
+  let needsClose = false;
+  let srcWidth;
+  let srcHeight;
+
+  if (typeof createImageBitmap === "function") {
+    try {
+      source = await createImageBitmap(file);
+      srcWidth = source.width;
+      srcHeight = source.height;
+      needsClose = true;
+    } catch {
+      source = await loadImageFallback(file);
+      srcWidth = source.naturalWidth || source.width;
+      srcHeight = source.naturalHeight || source.height;
+    }
+  } else {
+    source = await loadImageFallback(file);
+    srcWidth = source.naturalWidth || source.width;
+    srcHeight = source.naturalHeight || source.height;
+  }
+
+  const scale = Math.min(1, maxDim / Math.max(srcWidth, srcHeight));
+  const width = Math.max(1, Math.round(srcWidth * scale));
+  const height = Math.max(1, Math.round(srcHeight * scale));
 
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext("2d");
-  ctx.drawImage(bitmap, 0, 0, width, height);
-  bitmap.close();
+  ctx.drawImage(source, 0, 0, width, height);
+  if (needsClose && typeof source.close === "function") {
+    source.close();
+  }
 
   const dataUrl = canvas.toDataURL("image/jpeg", quality);
   const base64 = dataUrl.split(",")[1];

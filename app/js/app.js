@@ -540,6 +540,60 @@ function updateWhatsappPreview() {
   ].join("\n");
 }
 
+async function handlePastePlate() {
+  try {
+    const raw = await navigator.clipboard.readText();
+    const clean = normalizePlate(raw);
+    if (!clean) {
+      showToast("Área de transferência vazia ou sem placa.");
+      return;
+    }
+    $("plateInput").value = clean;
+    const info = renderPlateState();
+    showToast(info.valid ? `Placa ${info.clean} colada!` : `Texto colado (${clean}) — confira o formato.`);
+  } catch {
+    showToast("Permissão de leitura da área de transferência bloqueada — cole manualmente.");
+  }
+}
+
+async function checkCloudflareHealth() {
+  const statusEl = $("healthStatus");
+  const hintEl = $("healthHint");
+  const btnD1 = $("btnEnableD1");
+  if (!statusEl || !hintEl || !btnD1) return;
+
+  statusEl.innerHTML = `<span class="muted">Verificando /api/health...</span>`;
+  hintEl.textContent = "";
+  btnD1.classList.add("hidden");
+
+  try {
+    const resp = await fetch("/api/health", { headers: { Accept: "application/json" } });
+    const ct = resp.headers.get("content-type") || "";
+    if (!resp.ok || !ct.includes("application/json")) {
+      statusEl.innerHTML = `<span class="pill">Modo estático (local)</span>`;
+      hintEl.textContent = "Rodando sem Cloudflare Pages Functions — tudo funciona client-side (FIPE ao vivo + localStorage + atalhos de placa).";
+      return;
+    }
+    const h = await resp.json();
+    statusEl.innerHTML = [
+      `<span class="pill pill-green">✅ Functions OK</span>`,
+      h.d1Connected ? `<span class="pill pill-green">✅ D1 Database</span>` : `<span class="pill pill-amber">⏳ D1 off</span>`,
+      h.geminiConfigured ? `<span class="pill pill-green">✅ Gemini Server</span>` : `<span class="pill">⏳ Gemini key local</span>`,
+      h.plateApiConfigured ? `<span class="pill pill-green">✅ API Placas</span>` : `<span class="pill">⏳ BuscaPlacas 1-toque</span>`,
+      h.writeProtected ? `<span class="pill pill-green">🔒 Escrita protegida</span>` : `<span class="pill">🔓 Sem X-App-Token</span>`,
+    ].join("");
+    hintEl.textContent = h.d1Connected
+      ? "D1 conectado! Você pode ativar a sincronização remota com 1 clique."
+      : "D1 ainda não vinculado — o app segue salvo 100% no seu aparelho (localStorage).";
+    if (h.d1Connected && loadSettings().storageMode !== "cloudflare") {
+      btnD1.classList.remove("hidden");
+    }
+  } catch {
+    statusEl.innerHTML = `<span class="pill">Modo offline / estático</span>`;
+    hintEl.textContent = "Sem acesso a /api/health — usando modo client-side (localStorage).";
+  }
+}
+
 /* ========================= CONFIG ========================= */
 function renderConfig() {
   const s = loadSettings();
@@ -562,12 +616,42 @@ function init() {
   $("galleryInput").addEventListener("change", (e) => handlePhotoSelected(e.target.files?.[0]));
 
   $("plateInput").addEventListener("input", renderPlateState);
+  $("btnPastePlate").addEventListener("click", handlePastePlate);
   $("btnBuscaPlacas").addEventListener("click", () => openPlatePortal("buscaplacas"));
   $("btnOlhoNoCarro").addEventListener("click", () => openPlatePortal("olhonocarro"));
   $("btnDetranRs").addEventListener("click", () => openPlatePortal("detranRs"));
   $("btnPlateApi").addEventListener("click", handlePlateApiLookup);
 
+  document.querySelectorAll("[data-quick-brand]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $("brandInput").value = btn.dataset.quickBrand;
+      $("modelInput").value = btn.dataset.quickModel;
+      $("yearInput").value = btn.dataset.quickYear;
+      $("codeInput").value = "";
+      $("transmissionInput").value = "Automático / CVT";
+      handleEvaluate();
+    });
+  });
+
+  ["brandInput", "modelInput", "yearInput", "askingInput", "storeInput", "codeInput"].forEach((id) => {
+    $(id).addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleEvaluate();
+      }
+    });
+  });
+
   $("btnEvaluate").addEventListener("click", () => handleEvaluate());
+
+  $("btnCheckHealth").addEventListener("click", checkCloudflareHealth);
+  $("btnEnableD1").addEventListener("click", () => {
+    saveSettings({ storageMode: "cloudflare" });
+    renderConfig();
+    renderSavedCars();
+    checkCloudflareHealth();
+    showToast("Sincronização Cloudflare D1 ativada!");
+  });
 
   $("btnResetChecklist").addEventListener("click", () => {
     saveChecklistState({});
@@ -627,6 +711,7 @@ function init() {
   renderSavedCars();
   renderChecklist();
   updateWhatsappPreview();
+  checkCloudflareHealth();
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});

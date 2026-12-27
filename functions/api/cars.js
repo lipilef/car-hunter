@@ -21,17 +21,32 @@ export async function onRequestGet({ env }) {
   if (!env?.DB) {
     return jsonResponse({ configured: false, cars: [], message: "Cloudflare D1 (DB) não conectado." }, 501);
   }
-  const { results } = await env.DB.prepare(
-    `SELECT id, payload_json, created_at FROM saved_cars ORDER BY created_at DESC LIMIT 200`
-  ).all();
-  const cars = (results || []).map((row) => {
-    try {
-      return { ...JSON.parse(row.payload_json), id: row.id, createdAt: row.created_at };
-    } catch {
-      return { id: row.id, createdAt: row.created_at };
+  try {
+    const { results } = await env.DB.prepare(
+      `SELECT id, payload_json, created_at FROM saved_cars ORDER BY created_at DESC LIMIT 200`
+    ).all();
+    const cars = (results || []).map((row) => {
+      try {
+        return { ...JSON.parse(row.payload_json), id: row.id, createdAt: row.created_at };
+      } catch {
+        return { id: row.id, createdAt: row.created_at };
+      }
+    });
+    return jsonResponse({ configured: true, cars });
+  } catch (err) {
+    const msg = String(err?.message || err);
+    if (msg.toLowerCase().includes("no such table")) {
+      return jsonResponse(
+        {
+          configured: false,
+          cars: [],
+          error: "Tabela saved_cars ainda não existe no D1. Execute db/schema.sql no banco remoto.",
+        },
+        503
+      );
     }
-  });
-  return jsonResponse({ configured: true, cars });
+    return jsonResponse({ error: `Falha ao ler D1: ${msg}` }, 500);
+  }
 }
 
 export async function onRequestPost({ request, env }) {
@@ -54,34 +69,48 @@ export async function onRequestPost({ request, env }) {
   const verdict = String(car.verdict || "ATENCAO");
   const createdAt = car.createdAt || new Date().toISOString();
 
-  await env.DB.prepare(
-    `INSERT INTO saved_cars (id, plate, brand, model, year, asking, fipe_value, verdict, payload_json, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(id) DO UPDATE SET
-       plate = excluded.plate,
-       brand = excluded.brand,
-       model = excluded.model,
-       year = excluded.year,
-       asking = excluded.asking,
-       fipe_value = excluded.fipe_value,
-       verdict = excluded.verdict,
-       payload_json = excluded.payload_json`
-  )
-    .bind(
-      id,
-      plate,
-      String(car.brand || ""),
-      String(car.model || ""),
-      car.year ? Number(car.year) : null,
-      car.asking ? Number(car.asking) : null,
-      car.fipeValue ? Number(car.fipeValue) : null,
-      verdict,
-      JSON.stringify({ ...car, id, plate, createdAt }),
-      createdAt
+  try {
+    await env.DB.prepare(
+      `INSERT INTO saved_cars (id, plate, brand, model, year, asking, fipe_value, verdict, payload_json, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         plate = excluded.plate,
+         brand = excluded.brand,
+         model = excluded.model,
+         year = excluded.year,
+         asking = excluded.asking,
+         fipe_value = excluded.fipe_value,
+         verdict = excluded.verdict,
+         payload_json = excluded.payload_json`
     )
-    .run();
+      .bind(
+        id,
+        plate,
+        String(car.brand || ""),
+        String(car.model || ""),
+        car.year ? Number(car.year) : null,
+        car.asking ? Number(car.asking) : null,
+        car.fipeValue ? Number(car.fipeValue) : null,
+        verdict,
+        JSON.stringify({ ...car, id, plate, createdAt }),
+        createdAt
+      )
+      .run();
 
-  return jsonResponse({ ok: true, id }, 201);
+    return jsonResponse({ ok: true, id }, 201);
+  } catch (err) {
+    const msg = String(err?.message || err);
+    if (msg.toLowerCase().includes("no such table")) {
+      return jsonResponse(
+        {
+          configured: false,
+          error: "Tabela saved_cars ainda não existe no D1. Execute db/schema.sql no banco remoto.",
+        },
+        503
+      );
+    }
+    return jsonResponse({ error: `Falha ao salvar no D1: ${msg}` }, 500);
+  }
 }
 
 export async function onRequestDelete({ request, env }) {
@@ -96,6 +125,20 @@ export async function onRequestDelete({ request, env }) {
   if (!id) {
     return jsonResponse({ error: "Parâmetro ?id= é obrigatório." }, 400);
   }
-  await env.DB.prepare("DELETE FROM saved_cars WHERE id = ?").bind(id).run();
-  return jsonResponse({ ok: true, id });
+  try {
+    await env.DB.prepare("DELETE FROM saved_cars WHERE id = ?").bind(id).run();
+    return jsonResponse({ ok: true, id });
+  } catch (err) {
+    const msg = String(err?.message || err);
+    if (msg.toLowerCase().includes("no such table")) {
+      return jsonResponse(
+        {
+          configured: false,
+          error: "Tabela saved_cars ainda não existe no D1. Execute db/schema.sql no banco remoto.",
+        },
+        503
+      );
+    }
+    return jsonResponse({ error: `Falha ao remover do D1: ${msg}` }, 500);
+  }
 }

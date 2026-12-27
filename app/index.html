@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Car Hunter RS</title>
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
@@ -58,6 +59,7 @@
         </div>
         <div id="plateMeta" class="plate-meta"></div>
         <div class="btn-row" style="justify-content:center;">
+          <button id="btnPastePlate" class="btn-sm" type="button">📋 Colar Placa</button>
           <button id="btnBuscaPlacas" class="btn-sm btn-primary" type="button">🔎 Copiar + BuscaPlacas</button>
           <button id="btnOlhoNoCarro" class="btn-sm" type="button">👁️ Olho no Carro</button>
           <button id="btnDetranRs" class="btn-sm" type="button">🏛️ Detran-RS</button>
@@ -68,6 +70,15 @@
 
       <div class="card">
         <h2>📊 Consulta FIPE &amp; Veredito do Plano</h2>
+        <div class="btn-row" style="margin:0 0 10px;">
+          <button class="btn-sm" data-quick-brand="Nissan" data-quick-model="Versa SL 1.6 Aut" data-quick-year="2017" type="button">Versa 17</button>
+          <button class="btn-sm" data-quick-brand="Honda" data-quick-model="City EX 1.5 Aut" data-quick-year="2015" type="button">City 15</button>
+          <button class="btn-sm" data-quick-brand="Honda" data-quick-model="Fit EX 1.5 Aut" data-quick-year="2016" type="button">Fit 16</button>
+          <button class="btn-sm" data-quick-brand="Renault" data-quick-model="Duster 1.6 Aut" data-quick-year="2018" type="button">Duster 18</button>
+          <button class="btn-sm" data-quick-brand="Hyundai" data-quick-model="HB20S C.Style 1.6 Aut" data-quick-year="2017" type="button">HB20S 17</button>
+          <button class="btn-sm" data-quick-brand="Chevrolet" data-quick-model="Prisma LTZ 1.4 Aut" data-quick-year="2018" type="button">Prisma 18</button>
+          <button class="btn-sm" data-quick-brand="VW" data-quick-model="Polo Comfortline 200 TSI" data-quick-year="2019" type="button">Polo TSI 19</button>
+        </div>
         <div class="grid-2">
           <label class="field">
             Marca
@@ -211,6 +222,20 @@
 
     <!-- ABA 4: CONFIGURAÇÕES, CLOUDFLARE & BACKUP -->
     <section id="tab-config" class="tab-panel">
+      <div class="card">
+        <div class="item-top">
+          <h2>☁️ Status do Cloudflare</h2>
+          <button id="btnCheckHealth" class="btn-sm" type="button">🔄 Verificar</button>
+        </div>
+        <div id="healthStatus" class="plate-meta" style="justify-content:flex-start;">
+          <span class="muted">Verificando /api/health...</span>
+        </div>
+        <div id="healthHint" class="muted" style="margin-top:6px;"></div>
+        <div class="btn-row">
+          <button id="btnEnableD1" class="btn-sm btn-primary hidden" type="button">⚡ Ativar sincronização Cloudflare D1</button>
+        </div>
+      </div>
+
       <div class="card">
         <h2>⚙️ Preferências &amp; Orçamento</h2>
         <label class="field">
