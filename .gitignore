@@ -1,0 +1,13 @@
+# Python caches & envs
+**/__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Obsidian local workspace state & OS noise
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.DS_Store
+Thumbs.db
