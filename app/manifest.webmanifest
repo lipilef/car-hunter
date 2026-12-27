@@ -1,0 +1,20 @@
+{
+  "name": "Car Hunter RS",
+  "short_name": "CarHunter",
+  "description": "Raio-X instantâneo de carros seminovos no RS: Foto + Placa + Tabela FIPE + Regras do Plano + Checklist de Pátio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
