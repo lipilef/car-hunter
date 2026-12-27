@@ -22,12 +22,18 @@ Sempre aplique estes filtros, salvo instrução explícita em contrário no turn
   - **Nissan Versa 1.6 CVT / V-Drive (2017–2020):** favorito nº 1 em espaço, conforto e economia (CVT estreou na linha 16/17); conferir histórico de troca do fluido do câmbio CVT (ideal a cada ~40k–60k km) e sinais de ex-GNV ou uso pesado de aplicativo.
   - **Honda City 1.5 AT5 (2014) ou CVT (2015–2016 — LX/EX):** opção mais próxima do Versa com acabamento superior, porta-malas gigante (536 L), motor 1.5 i-VTEC de corrente e liquidez altíssima; conferir troca de fluido do câmbio (AT5 ou CVT) e manutenção preventiva.
   - **Honda Fit 1.5 CVT (2015–2016 — LX/EX):** mesma mecânica confiável do City, espaço interno modular excelente e revenda muito rápida; checar histórico de fluido CVT e alinhamento traseiro/para-choque.
+  - **Renault Duster 1.6 SCe CVT (2018–2019 — Expression/Dynamique):** SUV robusto com mecânica Nissan (motor 1.6 H4M/HR16DE + câmbio Xtronic CVT), porta-malas de 475 L e suspensão ideal para o RS; **excluir estritamente Duster 2.0 AT4 antiga (câmbio AL4/DP2)**.
   - **Hyundai HB20S 1.6 AT6 (2016–2018):** boa liquidez com câmbio de 6 marchas (evitar os antigos 2013–2015 de 4 marchas).
   - **Chevrolet Prisma 1.4 LTZ AT6 (2017–2018):** porta-malas de 500 L, manutenção barata e liquidez forte; exigir histórico de troca do fluido do câmbio GF6 e testar bem quente para garantir zero trancos/patinação.
   - **VW Polo 1.6 MSI AT / 200 TSI AT (2018–2019):** excelente dirigibilidade e liquidez (menor espaço traseiro/porta-malas que Versa/City); **alerta extra no Polo 200 TSI anunciado abaixo de R$ 68.000** (como a FIPE costuma girar em R$ 70k–78k, exigir cautelar rigoroso).
 - **Descarte imediato (Red Flags):**
   - **Toyota Etios (Hatch ou Sedan):** descartado pelo comprador por estética/painel central.
-  - Carros 1.0 aspirados ou câmbio manual; marca Peugeot (preferência do comprador); modelos antigos beberrões/manutenção cara (ex.: CR-V 2010, Tracker 1.8 2015, Cruze 1.8 2014–2016).
+  - **Jeep Renegade 1.8 Flex AT6 (2016–2018):** risco crônico de trocador de calor do câmbio (prejuízo de R$ 15k–25k), porta-malas minúsculo (260–320 L) e manutenção cara.
+  - **Nissan Tiida 1.8 Aut. (até 2013):** motor 1.8 MR18DE + AT4 confiável, mas fora de linha há 13+ anos → baixa liquidez na troca futura (fora do objetivo carro-ponte).
+  - **Hyundai Tucson 2.0 AT4 (2015–2016):** projeto 2004, consumo alto (5,5–7 km/l) e baixa liquidez na troca futura.
+  - **Renault Duster 2.0 AT4 antiga (câmbio AL4/DP2):** descartar; considerar somente a 1.6 SCe CVT (2018+).
+  - **Chevrolet Tracker (repasse / muito abaixo da FIPE):** 1.8 2015 beberrão GF6; 1.4T/1.0T muito abaixo da FIPE = alerta máximo de leilão/enchente/correia banhada a óleo.
+  - Carros 1.0 aspirados ou câmbio manual; marca Peugeot (preferência do comprador); modelos antigos beberrões/manutenção cara (ex.: CR-V 2010, Cruze 1.8 2014–2016).
   - Histórico de GNV (mesmo kit removido), leilão, sinistro ou passagem por enchente no RS.
   - Vendedor que recusa/ignora passar a placa, omite manual/revisões ou trava preço acima da FIPE sem margem para Pix.
   - Revendas com histórico recente no Reclame Aqui de recusa de garantia, defeito oculto ou problemas de distrato.
@@ -40,6 +46,7 @@ Sempre aplique estes filtros, salvo instrução explícita em contrário no turn
   - **Gera Sul Veículos (POA) — Versa V-Drive 2021 R$ 67.900:** unidade descartada em 25/12/2026 (vendedor não passou placa, ignorou pedido de confirmação do manual IESA, jogou cautelar pro comprador, travou preço acima da FIPE e está em recesso até 04/01).
 - **Atenção / Cuidado redobrado:**
   - **Savauto Veículos (POA / Gravataí):** relatos públicos (Proteste) de problemas mecânicos ocultos pós-compra e atrito em garantia/distrato (além de matriz na Av. Sertório, 5757 — checagem redobrada de enchente).
+  - **Preguinho Veículos de Repasse (Canoas — Av. Getúlio Vargas, 5637):** nota ~5,0★ Google e sem RA negativo, mas opera no modelo **repasse** ("no estado e sem garantia") — só considerar com mecânico + scanner OBD2 no pátio, cautelar prévio e reserva de R$ 5k–8k.
 - **Sem queixas públicas negativas no RA (já checadas):** Turauto Veículos (Canoas), Macrosinos Veículos (Canoas), Faviero Veículos (Canoas), Stockcar Veículos (Canoas — 4,5 Google), Boqueirão Veículos (Canoas — 4,7–4,8 Google), Evidence Veículos (Sapucaia — 4,9 Google), Automarcas Gravataí (4,5 Google), Roms Car Prime (Gravataí — 4,8 Google) e HF Automarcas (POA — 4,7 Google). Sempre validar placa + cautelar da unidade específica mesmo nelas.
 - **Referência de checagem Nissan:** IESA Nissan Canoas (Av. Getúlio Vargas, 6443) — útil para confirmar histórico de revisões de qualquer Nissan via placa/chassi.
 - **Lista viva de candidatos e descartes:** consulte e mantenha atualizado [`../../../docs/candidatos.md`](../../../docs/candidatos.md).

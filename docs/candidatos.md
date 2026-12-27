@@ -10,7 +10,8 @@ updated: 2026-12-27
 # Candidatos Auditados — RS (Ref. FIPE: dezembro/2026)
 
 Última auditoria: **27/12/2026** (OLX RS e SóCarrão ao vivo; Webmotors exibiu verificação humana HTTP 403 e foi pulada sem contorno).  
-Alvo: **R$ 59.900 à vista no Pix sem troca** | Somente automático/CVT | Painel convencional (sem Etios).
+Alvo: **R$ 59.900 à vista no Pix sem troca** | Somente automático/CVT | Painel convencional (sem Etios).  
+*(Inclusão no radar em 27/12: **Renault Duster 1.6 SCe CVT 2018–2019** — FIPE dez/2026 entre R$ 63.725 e R$ 67.434, mecânica Nissan HR16DE/CVT. Fora do plano: Tiida, Renegade 1.8, Tucson 2.0, Tracker e Duster 2.0 AT4.)*
 
 ## 1. Status dos 12 anúncios de 25/12 (auditoria 27/12/2026)
 
@@ -67,3 +68,4 @@ Alvo: **R$ 59.900 à vista no Pix sem troca** | Somente automático/CVT | Painel
 - **Dotto Veículos (Canoas):** queixas recentes no Reclame Aqui (recusa de garantia, embreagem/bateria, informações divergentes).
 - **Gera Sul Veículos (POA) — Versa V-Drive 2021 R$ 67.900:** unidade descartada em 25/12/2026 (não passou placa, ignorou pedido de manual IESA, jogou cautelar pro comprador, travou preço acima da FIPE e recesso até 04/01).
 - **Savauto Veículos (POA / Gravataí):** alerta de pós-venda/garantia (relatos públicos na Proteste) e matriz na Av. Sertório (enchente).
+- **Preguinho Veículos de Repasse (Canoas — Av. Getúlio Vargas, 5637):** nota ~5,0★ Google, sem RA negativo, mas modelo **repasse** ("no estado e sem garantia") — evitar para perfil "paz de espírito" (ou ir apenas com mecânico + OBD2 + cautelar + reserva R$ 5k–8k).

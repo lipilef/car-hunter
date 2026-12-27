@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Car Hunter RS</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <img src="./icons/icon.svg" alt="Car Hunter RS" />
+      <div>
+        <h1 class="brand-title">Car Hunter RS</h1>
+        <div class="brand-sub">Canoas &amp; RMPA • Pix sem troca</div>
+      </div>
+    </div>
+    <div id="budgetPill" class="budget-pill">Teto R$ 59.900</div>
+  </header>
+
+  <main class="container">
+    <!-- ABA 1: RAIO-X (FOTO + PLACA + FIPE + VEREDITO) -->
+    <section id="tab-scan" class="tab-panel active">
+      <div class="card">
+        <h2>📸 Foto do Carro ou Print do Anúncio</h2>
+        <div class="photo-drop">
+          <input id="photoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+          <input id="galleryInput" type="file" accept="image/*" class="hidden" />
+          <img id="photoPreview" class="photo-preview hidden" alt="Prévia da foto" />
+          <div class="btn-row" style="justify-content:center; width:100%;">
+            <button id="btnCamera" class="btn-primary" type="button">📷 Tirar Foto</button>
+            <button id="btnGallery" type="button">🖼️ Galeria / Print</button>
+          </div>
+          <div id="visionStatus" class="muted">
+            Identifica marca, modelo, ano e placa visível → já puxa FIPE e cruza com o plano.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔢 Placa do Carro</h2>
+        <div class="plate-box">
+          <div class="plate-header">BRASIL • MERCOSUL / ANTIGA</div>
+          <input
+            id="plateInput"
+            class="plate-input"
+            type="text"
+            maxlength="8"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="ITH5D38"
+          />
+        </div>
+        <div id="plateMeta" class="plate-meta"></div>
+        <div class="btn-row" style="justify-content:center;">
+          <button id="btnBuscaPlacas" class="btn-sm btn-primary" type="button">🔎 Copiar + BuscaPlacas</button>
+          <button id="btnOlhoNoCarro" class="btn-sm" type="button">👁️ Olho no Carro</button>
+          <button id="btnDetranRs" class="btn-sm" type="button">🏛️ Detran-RS</button>
+          <button id="btnPlateApi" class="btn-sm" type="button">⚡ Consultar API</button>
+        </div>
+        <div id="plateApiStatus" class="muted" style="margin-top:8px; text-align:center;"></div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Consulta FIPE &amp; Veredito do Plano</h2>
+        <div class="grid-2">
+          <label class="field">
+            Marca
+            <input id="brandInput" type="text" list="brandSuggestions" placeholder="Ex.: Nissan, Honda, Renault, VW" />
+            <datalist id="brandSuggestions">
+              <option value="Nissan"></option>
+              <option value="Honda"></option>
+              <option value="Renault"></option>
+              <option value="Hyundai"></option>
+              <option value="Chevrolet"></option>
+              <option value="VW"></option>
+              <option value="Toyota"></option>
+              <option value="Jeep"></option>
+              <option value="Peugeot"></option>
+            </datalist>
+          </label>
+          <label class="field">
+            Modelo / Versão
+            <input id="modelInput" type="text" placeholder="Ex.: Versa SL 1.6 Aut, Duster 1.6 Aut" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            Ano-modelo
+            <input id="yearInput" type="number" min="2005" max="2027" placeholder="Ex.: 2018" />
+          </label>
+          <label class="field">
+            Preço pedido (R$) — opcional
+            <input id="askingInput" type="number" step="100" placeholder="Ex.: 54900" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            Câmbio
+            <select id="transmissionInput">
+              <option value="Automático / CVT">Automático / CVT</option>
+              <option value="Manual">Manual</option>
+              <option value="Desconhecido">Não confirmado</option>
+            </select>
+          </label>
+          <label class="field">
+            Loja / Bairro (checa bloqueio + enchente)
+            <input id="storeInput" type="text" placeholder="Ex.: Stockcar Canoas, Sarandi, Preguinho" />
+          </label>
+        </div>
+        <label class="field">
+          Código FIPE direto (opcional — ignora marca/modelo)
+          <input id="codeInput" type="text" placeholder="Ex.: 023141-0" />
+        </label>
+        <div class="btn-row">
+          <button id="btnEvaluate" class="btn-primary btn-full" type="button">🚀 Consultar FIPE &amp; Avaliar no Plano</button>
+        </div>
+      </div>
+
+      <div id="resultContainer" class="hidden"></div>
+    </section>
+
+    <!-- ABA 2: PLANO, CANDIDATOS & SALVOS -->
+    <section id="tab-plan" class="tab-panel">
+      <div class="card">
+        <div class="item-top">
+          <h2>⭐ Meus Carros Salvos</h2>
+          <span id="storageBadge" class="pill">Local</span>
+        </div>
+        <div id="savedCarsList" class="muted">Nenhum carro salvo ainda. Avalie um carro na aba Raio-X e toque em "Salvar no Radar".</div>
+      </div>
+
+      <div class="card">
+        <h2>✅ Modelos Aprovados no Plano</h2>
+        <div id="approvedModelsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>❌ Fora do Objetivo / Armadilhas</h2>
+        <div id="rejectedModelsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔥 Candidatos Auditados no RS (27/12/2026)</h2>
+        <div id="auditedCandidatesList"></div>
+      </div>
+
+      <div class="card">
+        <h2>🏪 Radar de Lojas no RS</h2>
+        <h3>✅ Sem queixas negativas no RA</h3>
+        <div id="storesApprovedList"></div>
+        <h3>⚠️ Atenção / Cuidado redobrado</h3>
+        <div id="storesCautionList"></div>
+        <h3>🚫 Bloqueadas / Descartadas</h3>
+        <div id="storesBlockedList"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: CHECKLIST DE PÁTIO & WHATSAPP -->
+    <section id="tab-yard" class="tab-panel">
+      <div class="card">
+        <div class="item-top">
+          <h2>🛡️ Checklist de Pátio (Enchente + Ex-GNV + Test-Drive)</h2>
+          <button id="btnResetChecklist" class="btn-sm btn-danger" type="button">Zerar</button>
+        </div>
+        <div id="checklistSummary" class="muted">0 de 0 itens conferidos</div>
+        <div class="progress-bar"><div id="checklistFill" class="progress-fill" style="width:0%"></div></div>
+        <div id="checklistContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2>💬 Gerador de WhatsApp (Filtro Pré-Visita)</h2>
+        <div class="grid-2">
+          <label class="field">
+            Carro / Ano / Cor
+            <input id="waModel" type="text" placeholder="Ex.: Nissan Versa SL Unique 2017 preto" />
+          </label>
+          <label class="field">
+            Quilometragem / Cidade
+            <input id="waKmCity" type="text" placeholder="Ex.: 97.000 km em Canoas" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            FIPE de referência (opcional)
+            <input id="waFipe" type="text" placeholder="Ex.: R$ 55.669" />
+          </label>
+          <label class="field">
+            Incluir pedido de óleo do câmbio?
+            <select id="waGearbox">
+              <option value="CVT">Sim — fluido CVT</option>
+              <option value="AT">Sim — óleo câmbio automático (GF6/AT)</option>
+              <option value="NO">Não especificar</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          Mensagem pronta para copiar e colar
+          <textarea id="waOutput" readonly></textarea>
+        </label>
+        <div class="btn-row">
+          <button id="btnCopyWa" class="btn-primary btn-full" type="button">📋 Copiar Mensagem WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: CONFIGURAÇÕES, CLOUDFLARE & BACKUP -->
+    <section id="tab-config" class="tab-panel">
+      <div class="card">
+        <h2>⚙️ Preferências &amp; Orçamento</h2>
+        <label class="field">
+          Teto à vista no Pix (R$)
+          <input id="cfgBudget" type="number" step="100" />
+        </label>
+        <label class="field">
+          Modo de armazenamento
+          <select id="cfgStorageMode">
+            <option value="local">Client-side (localStorage — grátis e offline)</option>
+            <option value="cloudflare">Cloudflare D1 (/api/cars + cache local)</option>
+          </select>
+        </label>
+        <label class="field">
+          Token opcional de escrita D1 (X-App-Token, se configurado no Cloudflare)
+          <input id="cfgWriteToken" type="password" placeholder="Deixe vazio se não usar token" />
+        </label>
+        <label class="field">
+          Chave Gemini API (opcional — usada só se /api/identify não estiver no Cloudflare)
+          <input id="cfgGeminiKey" type="password" placeholder="AIza... (gratuita no Google AI Studio)" />
+        </label>
+        <div class="muted" style="margin-bottom:10px;">
+          A chave colada aqui fica salva <strong>somente no seu navegador</strong>. Quando seu amigo subir no Cloudflare Pages e definir o secret <code>GEMINI_API_KEY</code>, o app usa automaticamente o servidor seguro.
+        </div>
+        <button id="btnSaveConfig" class="btn-primary btn-full" type="button">💾 Salvar Configurações</button>
+      </div>
+
+      <div class="card">
+        <h2>📦 Backup Client-Side (JSON)</h2>
+        <p class="muted">Exporte seus carros salvos e checklist em JSON para backup ou transferir entre aparelhos.</p>
+        <div class="btn-row">
+          <button id="btnExportJson" type="button">⬇️ Exportar JSON</button>
+          <button id="btnImportJson" type="button">⬆️ Importar JSON</button>
+          <input id="importFileInput" type="file" accept="application/json" class="hidden" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-btn active" data-tab="scan" type="button">
+      <span class="ico">🔍</span><span>Raio-X</span>
+    </button>
+    <button class="nav-btn" data-tab="plan" type="button">
+      <span class="ico">📋</span><span>Plano</span>
+    </button>
+    <button class="nav-btn" data-tab="yard" type="button">
+      <span class="ico">🛡️</span><span>Pátio</span>
+    </button>
+    <button class="nav-btn" data-tab="config" type="button">
+      <span class="ico">⚙️</span><span>Config</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

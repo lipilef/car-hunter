@@ -1,0 +1,12 @@
+name = "car-hunter-rs"
+compatibility_date = "2026-12-27"
+pages_build_output_dir = "app"
+
+# Descomente após criar o banco D1 no Cloudflare:
+#   npx wrangler d1 create car-hunter-rs-db
+#   npx wrangler d1 execute car-hunter-rs-db --remote --file=./db/schema.sql
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "car-hunter-rs-db"
+# database_id = "SEU-DATABASE-ID-AQUI"
