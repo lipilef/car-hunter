@@ -9,12 +9,16 @@ import { evaluateCar } from "./evaluator.js";
 import { formatBrl, lookupFipe, lookupFipeByCode } from "./fipe.js";
 import { analyzePlate, lookupPlateViaApi, normalizePlate } from "./plate.js";
 import {
+  clearVisionCache,
   deleteCarEntry,
   exportBackupJson,
+  getVisionCacheCount,
   importBackupJson,
   listSavedCars,
   loadChecklistState,
   loadSettings,
+  loadVisionUsage,
+  resetTodayVisionUsage,
   saveCarEntry,
   saveChecklistState,
   saveSettings,
@@ -136,17 +140,36 @@ async function handlePlateApiLookup() {
 }
 
 /* ========================= FOTO / VISÃO ========================= */
+function renderVisionQuota() {
+  const s = loadSettings();
+  const u = loadVisionUsage();
+  const limit = Number(s.dailyVisionLimit);
+  const limitLabel = limit > 0 ? `${u.calls}/${limit}` : `${u.calls}/∞`;
+  const pill = $("visionQuotaPill");
+  if (pill) {
+    pill.textContent = `Fotos hoje: ${limitLabel} • ${u.tokens.toLocaleString("pt-BR")} tokens`;
+    pill.className = `pill ${limit > 0 && u.calls >= limit ? "pill-red" : ""}`;
+  }
+  const summary = $("visionUsageSummary");
+  if (summary) {
+    const cacheCount = getVisionCacheCount();
+    summary.innerHTML = `Hoje (${escapeHtml(u.date)}): <strong>${limitLabel}</strong> chamadas • <strong>${u.tokens.toLocaleString("pt-BR")}</strong> tokens • <strong>${u.cacheHits}</strong> acertos de cache (0 tokens) • <strong>${cacheCount}</strong> fotos em cache local.`;
+  }
+}
+
 async function handlePhotoSelected(file) {
   if (!file) return;
   const statusEl = $("visionStatus");
   const previewEl = $("photoPreview");
   const settings = loadSettings();
 
-  statusEl.textContent = "Comprimindo foto e identificando carro com IA...";
+  statusEl.textContent = "Comprimindo foto (768px) e identificando carro com IA...";
   try {
-    const { source, previewUrl, data } = await identifyCarFromImage(file, {
+    const { source, previewUrl, data, tokensUsed } = await identifyCarFromImage(file, {
       clientApiKey: settings.geminiApiKey,
+      dailyLimit: settings.dailyVisionLimit,
     });
+    renderVisionQuota();
     previewEl.src = previewUrl;
     previewEl.classList.remove("hidden");
 
@@ -168,9 +191,11 @@ async function handlePhotoSelected(file) {
       renderPlateState();
     }
 
-    statusEl.textContent = `Identificado (${source}, confiança ${data.confidence || "média"}): ${data.brand || "?"} ${data.model || "?"} ${data.year || ""}${data.notes ? ` — ${data.notes}` : ""}`;
+    const tokenNote = source === "cache" ? "cache, 0 tokens" : `${tokensUsed || 0} tokens`;
+    statusEl.textContent = `Identificado (${source}, ${tokenNote}, confiança ${data.confidence || "média"}): ${data.brand || "?"} ${data.model || "?"} ${data.year || ""}${data.notes ? ` — ${data.notes}` : ""}`;
     await handleEvaluate(data.notes || "");
   } catch (err) {
+    renderVisionQuota();
     statusEl.textContent = err.message;
     showToast("Não foi possível ler a foto automaticamente.");
   }
@@ -602,6 +627,10 @@ function renderConfig() {
   $("cfgStorageMode").value = s.storageMode;
   $("cfgWriteToken").value = s.appWriteToken || "";
   $("cfgGeminiKey").value = s.geminiApiKey || "";
+  if ($("cfgDailyVisionLimit")) {
+    $("cfgDailyVisionLimit").value = Number.isFinite(Number(s.dailyVisionLimit)) ? s.dailyVisionLimit : 10;
+  }
+  renderVisionQuota();
 }
 
 /* ========================= BOOT ========================= */
@@ -669,14 +698,28 @@ function init() {
   });
 
   $("btnSaveConfig").addEventListener("click", () => {
+    const rawLimit = Number($("cfgDailyVisionLimit")?.value);
     saveSettings({
       budget: Number($("cfgBudget").value) || 59900,
       storageMode: $("cfgStorageMode").value,
       appWriteToken: $("cfgWriteToken").value.trim(),
       geminiApiKey: $("cfgGeminiKey").value.trim(),
+      dailyVisionLimit: Number.isFinite(rawLimit) && rawLimit >= 0 ? Math.floor(rawLimit) : 10,
     });
     renderConfig();
     showToast("Configurações salvas!");
+  });
+
+  $("btnResetVisionUsage")?.addEventListener("click", () => {
+    resetTodayVisionUsage();
+    renderVisionQuota();
+    showToast("Contador de fotos de hoje zerado!");
+  });
+
+  $("btnClearVisionCache")?.addEventListener("click", () => {
+    clearVisionCache();
+    renderVisionQuota();
+    showToast("Cache local de fotos limpo!");
   });
 
   $("btnExportJson").addEventListener("click", () => {

@@ -48,6 +48,12 @@ export async function onRequestPost({ request, env }) {
   if (!imageBase64 || typeof imageBase64 !== "string") {
     return jsonResponse({ error: "Campo imageBase64 é obrigatório." }, 400);
   }
+  if (imageBase64.length > 2_000_000) {
+    return jsonResponse(
+      { error: "Imagem excede o limite de 2 MB (comprima antes de enviar para economizar tokens)." },
+      413
+    );
+  }
 
   const modelName = env.GEMINI_MODEL || "gemini-2.5-flash";
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
@@ -69,6 +75,7 @@ export async function onRequestPost({ request, env }) {
       generationConfig: {
         responseMimeType: "application/json",
         temperature: 0.2,
+        maxOutputTokens: 256,
       },
     }),
   });
@@ -83,10 +90,16 @@ export async function onRequestPost({ request, env }) {
 
   const result = await upstream.json();
   const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  const um = result?.usageMetadata || {};
+  const _usage = {
+    promptTokens: Number(um.promptTokenCount) || 0,
+    outputTokens: Number(um.candidatesTokenCount) || 0,
+    totalTokens: Number(um.totalTokenCount) || 0,
+  };
   try {
     const parsed = JSON.parse(rawText);
-    return jsonResponse(parsed, 200);
+    return jsonResponse({ ...parsed, _usage }, 200);
   } catch {
-    return jsonResponse({ error: "Resposta da visão não veio em JSON válido.", rawText }, 502);
+    return jsonResponse({ error: "Resposta da visão não veio em JSON válido.", rawText, _usage }, 502);
   }
 }

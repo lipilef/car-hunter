@@ -28,7 +28,10 @@
     <!-- ABA 1: RAIO-X (FOTO + PLACA + FIPE + VEREDITO) -->
     <section id="tab-scan" class="tab-panel active">
       <div class="card">
-        <h2>📸 Foto do Carro ou Print do Anúncio</h2>
+        <div class="item-top">
+          <h2>📸 Foto do Carro ou Print do Anúncio</h2>
+          <span id="visionQuotaPill" class="pill">Fotos hoje: 0/10 • 0 tokens</span>
+        </div>
         <div class="photo-drop">
           <input id="photoInput" type="file" accept="image/*" capture="environment" class="hidden" />
           <input id="galleryInput" type="file" accept="image/*" class="hidden" />
@@ -157,7 +160,7 @@
       </div>
 
       <div class="card">
-        <h2>🔥 Candidatos Auditados no RS (27/12/2026)</h2>
+        <h2>🔥 Candidatos Auditados — Só Lojas (30/12/2026)</h2>
         <div id="auditedCandidatesList"></div>
       </div>
 
@@ -233,6 +236,24 @@
         <div id="healthHint" class="muted" style="margin-top:6px;"></div>
         <div class="btn-row">
           <button id="btnEnableD1" class="btn-sm btn-primary hidden" type="button">⚡ Ativar sincronização Cloudflare D1</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🪙 Controle de Tokens (Gemini Vision)</h2>
+        <div id="visionUsageSummary" class="muted" style="margin-bottom:10px;">
+          Carregando uso de hoje...
+        </div>
+        <label class="field">
+          Limite diário de fotos enviadas à IA (0 = sem limite)
+          <input id="cfgDailyVisionLimit" type="number" min="0" max="200" step="1" />
+        </label>
+        <div class="btn-row">
+          <button id="btnResetVisionUsage" class="btn-sm" type="button">🔄 Zerar contador de hoje</button>
+          <button id="btnClearVisionCache" class="btn-sm btn-danger" type="button">🗑️ Limpar cache de fotos</button>
+        </div>
+        <div class="muted" style="margin-top:8px;">
+          Economia ativa: compressão 768px, <code>maxOutputTokens: 256</code> e cache SHA-256 local (fotos repetidas gastam 0 tokens).
         </div>
       </div>
 

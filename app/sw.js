@@ -1,4 +1,4 @@
-const CACHE_NAME = "car-hunter-rs-v2";
+const CACHE_NAME = "car-hunter-rs-v3";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

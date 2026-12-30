@@ -15,13 +15,14 @@ Atuar como um consultor técnico e investigador de compra de veículos seminovos
 # Perfil e Restrições Padrão do Comprador
 Sempre aplique estes filtros, salvo instrução explícita em contrário no turno atual:
 - **Objetivo:** Carro-ponte confiável ("decente e suficiente") para uso diário Canoas ↔ Porto Alegre, com paz de espírito mecânica e alta liquidez de revenda para dar de entrada daqui a 2–3 anos.
-- **Localização base:** Canoas/RS e Região Metropolitana (Porto Alegre, Sapucaia do Sul, Esteio, Novo Hamburgo, São Leopoldo, Cachoeirinha, Gravataí) — ou cidades especificadas no turno. *(Nota: Rio Grande/Pelotas só quando solicitado explicitamente, pois o mercado lá tende a pedir acima da RMPA.)*
+- **Localização base:** Toda a **RMPA** (Canoas, Porto Alegre, Esteio, Sapucaia do Sul, São Leopoldo, Novo Hamburgo, Cachoeirinha, Gravataí, Alvorada, Viamão, Guaíba, Eldorado do Sul, Estância Velha, Campo Bom, Sapiranga) **e corredor da BR-116 até Rio Grande** (Barra do Ribeiro, Tapes, Camaquã, Cristal, São Lourenço do Sul, Pelotas e Rio Grande) — ou cidades especificadas no turno.
+- **Perfil de vendedor obrigatório:** **100% lojas/revendas/concessionárias sérias** (CNPJ ativo, nota fiscal e garantia legal de 90 dias do CDC), preferencialmente com 15+ anos de mercado ou excelente reputação auditada. **Excluir vendedores particulares e veículos de repasse / "somente CNPJ".**
 - **Orçamento alvo:** R$ 59.900 à vista no Pix sem troca (tolerar anúncios até ~R$ 68.000 quando houver margem clara de negociação sem troca).
 - **Requisitos obrigatórios:** Câmbio automático convencional ou CVT, painel de instrumentos convencional atrás do volante (sem painel central), motorização 1.4, 1.5, 1.6 ou 1.0 Turbo (TSI), bom espaço interno/porta-malas, boa liquidez e consumo urbano equilibrado. Aceita anos um pouco menores (ex.: 2014–2017) quando o conjunto mecânico for confiável e o histórico estiver limpo.
 - **Modelos prioritários e pontos técnicos obrigatórios:**
   - **Nissan Versa 1.6 CVT / V-Drive (2017–2020):** favorito nº 1 em espaço, conforto e economia (CVT estreou na linha 16/17); conferir histórico de troca do fluido do câmbio CVT (ideal a cada ~40k–60k km) e sinais de ex-GNV ou uso pesado de aplicativo.
   - **Honda City 1.5 AT5 (2014) ou CVT (2015–2016 — LX/EX):** opção mais próxima do Versa com acabamento superior, porta-malas gigante (536 L), motor 1.5 i-VTEC de corrente e liquidez altíssima; conferir troca de fluido do câmbio (AT5 ou CVT) e manutenção preventiva.
-  - **Honda Fit 1.5 CVT (2015–2016 — LX/EX):** mesma mecânica confiável do City, espaço interno modular excelente e revenda muito rápida; checar histórico de fluido CVT e alinhamento traseiro/para-choque.
+  - **Honda Fit 1.5 CVT / WR-V 1.5 CVT (2015–2018 — LX/EX):** mesma mecânica confiável do City, espaço interno modular excelente e revenda muito rápida; checar histórico de fluido CVT e alinhamento traseiro/para-choque. *(No WR-V, descartar imediatamente qualquer unidade de repasse / "somente CNPJ".)*
   - **Renault Duster 1.6 SCe CVT (2018–2019 — Expression/Dynamique):** SUV robusto com mecânica Nissan (motor 1.6 H4M/HR16DE + câmbio Xtronic CVT), porta-malas de 475 L e suspensão ideal para o RS; **excluir estritamente Duster 2.0 AT4 antiga (câmbio AL4/DP2)**.
   - **Hyundai HB20S 1.6 AT6 (2016–2018):** boa liquidez com câmbio de 6 marchas (evitar os antigos 2013–2015 de 4 marchas).
   - **Chevrolet Prisma 1.4 LTZ AT6 (2017–2018):** porta-malas de 500 L, manutenção barata e liquidez forte; exigir histórico de troca do fluido do câmbio GF6 e testar bem quente para garantir zero trancos/patinação.
@@ -44,10 +45,28 @@ Sempre aplique estes filtros, salvo instrução explícita em contrário no turn
   - **MB Veículos (Canoas):** distrato concluído em 23/12/2026 (Versa 2019 ex-GNV placa `FQT-9B89` com falha crônica de injeção/bomba e vapor de gasolina na cabine).
   - **Dotto Veículos (Canoas):** histórico negativo recente no Reclame Aqui (recusa de garantia, embreagem/bateria e informações divergentes).
   - **Gera Sul Veículos (POA) — Versa V-Drive 2021 R$ 67.900:** unidade descartada em 25/12/2026 (vendedor não passou placa, ignorou pedido de confirmação do manual IESA, jogou cautelar pro comprador, travou preço acima da FIPE e está em recesso até 04/01).
+  - **Guaibacar Canoas — WR-V EX 17/18 R$ 66.800:** unidade descartada em 30/12/2026 (modalidade **repasse somente para CNPJ**, sem venda para pessoa física).
 - **Atenção / Cuidado redobrado:**
   - **Savauto Veículos (POA / Gravataí):** relatos públicos (Proteste) de problemas mecânicos ocultos pós-compra e atrito em garantia/distrato (além de matriz na Av. Sertório, 5757 — checagem redobrada de enchente).
-  - **Preguinho Veículos de Repasse (Canoas — Av. Getúlio Vargas, 5637):** nota ~5,0★ Google e sem RA negativo, mas opera no modelo **repasse** ("no estado e sem garantia") — só considerar com mecânico + scanner OBD2 no pátio, cautelar prévio e reserva de R$ 5k–8k.
-- **Sem queixas públicas negativas no RA (já checadas):** Turauto Veículos (Canoas), Macrosinos Veículos (Canoas), Faviero Veículos (Canoas), Stockcar Veículos (Canoas — 4,5 Google), Boqueirão Veículos (Canoas — 4,7–4,8 Google), Evidence Veículos (Sapucaia — 4,9 Google), Automarcas Gravataí (4,5 Google), Roms Car Prime (Gravataí — 4,8 Google) e HF Automarcas (POA — 4,7 Google). Sempre validar placa + cautelar da unidade específica mesmo nelas.
+  - **Preguinho Veículos de Repasse (Canoas — Av. Getúlio Vargas, 5637):** nota ~5,0★ Google e sem RA negativo, mas opera no modelo **repasse** ("no estado e sem garantia") — fora do perfil 100% loja com garantia.
+- **Lojas sérias já auditadas (sem queixas públicas negativas no RA — validar sempre placa + cautelar da unidade):**
+  - **Silcar** (POA, desde 1987 — 39 anos, 4,6★ Google)
+  - **Faviero Veículos** (Canoas, 4,7★ Google)
+  - **Fórmula 3** (Cachoeirinha, 30+ anos, 4,5★ Google)
+  - **Stockcar Veículos** (Canoas, 25+ anos, 4,5★ Google — *em recesso de fim de ano; Versa SL 2017 **sem piloto automático***)
+  - **HF Automarcas** (POA Av. Ipiranga, desde 2004 — 22 anos, 4,7★ Google)
+  - **Via Norte Veículos** (Canoas, 20+ anos — checar cautelar ex-frota em placas de fora do RS)
+  - **Base Veículos** (Canoas Niterói, 19+ anos, 4,9★ Google — *checagem rigorosa de enchente maio/2024*)
+  - **Turauto Veículos** (Canoas, 4,7★ Google)
+  - **Nativa Veículos** (POA Av. Ipiranga, 4,7–4,8★ Google)
+  - **Boqueirão Veículos** (Canoas Marechal Rondon, 4,7–4,8★ Google)
+  - **Macrosinos Veículos** (Canoas, 4,6–5,0★ Google — *atenção à unidade Mathias Velho p/ enchente*)
+  - **Evidence Veículos** (Sapucaia do Sul, 4,9★ Google)
+  - **Ponto 1 Veículos** (Sapucaia do Sul — *reabilitada: Versa SL 2017 CVT confirmado na foto 3 do Autocarro*)
+  - **Automarcas Gravataí** (Gravataí Parada 65, 4,5★ Google)
+  - **Roms Car Prime** (Gravataí COHAB C, 4,8★ Google)
+  - **AGMotors** (RMPA)
+  - **Portal Multimarcas** (Rio Grande, `(53) 99979-6797`)
 - **Referência de checagem Nissan:** IESA Nissan Canoas (Av. Getúlio Vargas, 6443) — útil para confirmar histórico de revisões de qualquer Nissan via placa/chassi.
 - **Lista viva de candidatos e descartes:** consulte e mantenha atualizado [`../../../docs/candidatos.md`](../../../docs/candidatos.md).
 

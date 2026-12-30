@@ -9,14 +9,27 @@ const KEYS = {
   cars: "car_hunter_rs_saved_cars_v1",
   checklist: "car_hunter_rs_checklist_v1",
   settings: "car_hunter_rs_settings_v1",
+  visionUsage: "car_hunter_rs_vision_usage_v1",
+  visionCache: "car_hunter_rs_vision_cache_v1",
 };
+
+const MAX_VISION_CACHE_ENTRIES = 30;
 
 const DEFAULT_SETTINGS = {
   budget: DEFAULT_BUDGET,
   storageMode: "local", // "local" | "cloudflare"
   geminiApiKey: "",
   appWriteToken: "",
+  dailyVisionLimit: 10,
 };
+
+function todayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 function readJson(key, fallback) {
   try {
@@ -47,6 +60,65 @@ export function loadChecklistState() {
 
 export function saveChecklistState(state) {
   writeJson(KEYS.checklist, state);
+}
+
+/* ========================= CONTROLE DE TOKENS / CACHE VISION ========================= */
+export function loadVisionUsage() {
+  const today = todayKey();
+  const stored = readJson(KEYS.visionUsage, null);
+  if (!stored || stored.date !== today) {
+    return { date: today, calls: 0, tokens: 0, cacheHits: 0 };
+  }
+  return {
+    date: today,
+    calls: Number(stored.calls) || 0,
+    tokens: Number(stored.tokens) || 0,
+    cacheHits: Number(stored.cacheHits) || 0,
+  };
+}
+
+export function recordVisionUsage({ tokens = 0, cacheHit = false } = {}) {
+  const current = loadVisionUsage();
+  const next = cacheHit
+    ? { ...current, cacheHits: current.cacheHits + 1 }
+    : {
+        ...current,
+        calls: current.calls + 1,
+        tokens: current.tokens + Math.max(0, Number(tokens) || 0),
+      };
+  writeJson(KEYS.visionUsage, next);
+  return next;
+}
+
+export function resetTodayVisionUsage() {
+  const fresh = { date: todayKey(), calls: 0, tokens: 0, cacheHits: 0 };
+  writeJson(KEYS.visionUsage, fresh);
+  return fresh;
+}
+
+export function getCachedVisionResult(hash) {
+  if (!hash) return null;
+  const entries = readJson(KEYS.visionCache, []);
+  if (!Array.isArray(entries)) return null;
+  const found = entries.find((item) => item && item.hash === hash);
+  return found ? found.data : null;
+}
+
+export function setCachedVisionResult(hash, data) {
+  if (!hash || !data || typeof data !== "object") return;
+  const existing = readJson(KEYS.visionCache, []);
+  const list = Array.isArray(existing) ? existing.filter((item) => item && item.hash !== hash) : [];
+  list.unshift({ hash, data, ts: Date.now() });
+  writeJson(KEYS.visionCache, list.slice(0, MAX_VISION_CACHE_ENTRIES));
+}
+
+export function clearVisionCache() {
+  writeJson(KEYS.visionCache, []);
+}
+
+export function getVisionCacheCount() {
+  const entries = readJson(KEYS.visionCache, []);
+  return Array.isArray(entries) ? entries.length : 0;
 }
 
 export async function listSavedCars() {
