@@ -182,9 +182,29 @@
           <h2>🛡️ Checklist de Pátio (Enchente + Ex-GNV + Test-Drive)</h2>
           <button id="btnResetChecklist" class="btn-sm btn-danger" type="button">Zerar</button>
         </div>
+        <div class="grid-2" style="margin-top:6px;">
+          <label class="field">
+            Veículo / Ano (opcional p/ relatório)
+            <input id="chkVehicle" type="text" placeholder="Ex.: VW Polo 200 TSI 18/19 Vermelho" />
+          </label>
+          <label class="field">
+            Placa / Loja (opcional)
+            <input id="chkPlateStore" type="text" placeholder="Ex.: ITH5D38 — HF Automarcas" />
+          </label>
+        </div>
+        <label class="field">
+          Observações de pátio (opcional)
+          <textarea id="chkNotes" style="min-height:60px;" placeholder="Ex.: Correia dentada sem nota, pneu dianteiro direito gasto..."></textarea>
+        </label>
         <div id="checklistSummary" class="muted">0 de 0 itens conferidos</div>
         <div class="progress-bar"><div id="checklistFill" class="progress-fill" style="width:0%"></div></div>
         <div id="checklistContainer"></div>
+        <div class="btn-row" style="margin-top:14px;">
+          <button id="btnChecklistWa" class="btn-sm btn-primary" type="button">💬 Enviar no WhatsApp</button>
+          <button id="btnChecklistPdf" class="btn-sm" type="button">📄 Exportar PDF</button>
+          <button id="btnChecklistPng" class="btn-sm" type="button">🖼️ Baixar Imagem (PNG)</button>
+          <button id="btnChecklistMd" class="btn-sm" type="button">📋 Copiar Markdown</button>
+        </div>
       </div>
 
       <div class="card">
@@ -312,6 +332,8 @@
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="printReport" class="print-only" aria-hidden="true"></section>
 
   <script type="module" src="./js/app.js"></script>
 </body>

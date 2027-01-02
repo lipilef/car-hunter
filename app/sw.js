@@ -1,4 +1,4 @@
-const CACHE_NAME = "car-hunter-rs-v3";
+const CACHE_NAME = "car-hunter-rs-v4";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,7 @@ const SHELL_ASSETS = [
   "./js/evaluator.js",
   "./js/vision.js",
   "./js/storage.js",
+  "./js/checklist_export.js",
   "./js/app.js",
 ];
 

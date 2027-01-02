@@ -1,4 +1,11 @@
 import {
+  buildChecklistMarkdown,
+  buildChecklistMeta,
+  buildChecklistPrintHtml,
+  buildChecklistWhatsappText,
+  renderChecklistToPngDataUrl,
+} from "./checklist_export.js";
+import {
   APPROVED_MODELS,
   AUDITED_CANDIDATES,
   CHECKLIST_GROUPS,
@@ -15,11 +22,13 @@ import {
   getVisionCacheCount,
   importBackupJson,
   listSavedCars,
+  loadChecklistMeta,
   loadChecklistState,
   loadSettings,
   loadVisionUsage,
   resetTodayVisionUsage,
   saveCarEntry,
+  saveChecklistMeta,
   saveChecklistState,
   saveSettings,
 } from "./storage.js";
@@ -280,6 +289,28 @@ async function handleEvaluate(extraNotes = "") {
     headline: evaluation.headline,
   };
 
+  // Preenche metadados do relatório de checklist se ainda estiverem vazios
+  const chkVehicleEl = $("chkVehicle");
+  const chkPlateStoreEl = $("chkPlateStore");
+  const metaPatch = {};
+  if (chkVehicleEl && !chkVehicleEl.value.trim()) {
+    const label = `${lastEvaluationPayload.brand} ${lastEvaluationPayload.model} ${lastEvaluationPayload.year}`.trim();
+    if (label) {
+      chkVehicleEl.value = label;
+      metaPatch.vehicle = label;
+    }
+  }
+  if (chkPlateStoreEl && !chkPlateStoreEl.value.trim()) {
+    const ps = [plate, storeName].filter(Boolean).join(" — ");
+    if (ps) {
+      chkPlateStoreEl.value = ps;
+      metaPatch.plateStore = ps;
+    }
+  }
+  if (Object.keys(metaPatch).length) {
+    saveChecklistMeta(metaPatch);
+  }
+
   renderEvaluationResult(evaluation, fipeResults, fipeError);
 }
 
@@ -505,6 +536,26 @@ function renderStaticPlanTab() {
 }
 
 /* ========================= ABA PÁTIO & WHATSAPP ========================= */
+function renderChecklistMetaInputs() {
+  const meta = loadChecklistMeta();
+  if ($("chkVehicle")) $("chkVehicle").value = meta.vehicle || "";
+  if ($("chkPlateStore")) $("chkPlateStore").value = meta.plateStore || "";
+  if ($("chkNotes")) $("chkNotes").value = meta.notes || "";
+}
+
+function getCurrentChecklistMeta() {
+  const vehicle = $("chkVehicle")?.value || "";
+  const plateStore = $("chkPlateStore")?.value || "";
+  const notes = $("chkNotes")?.value || "";
+  return buildChecklistMeta({
+    groups: CHECKLIST_GROUPS,
+    checkedState: loadChecklistState(),
+    vehicle,
+    plateStore,
+    notes,
+  });
+}
+
 function renderChecklist() {
   const state = loadChecklistState();
   const allItems = CHECKLIST_GROUPS.flatMap((g) => g.items);
@@ -688,6 +739,51 @@ function init() {
     showToast("Checklist zerado.");
   });
 
+  ["chkVehicle", "chkPlateStore", "chkNotes"].forEach((id) => {
+    $(id)?.addEventListener("input", () => {
+      saveChecklistMeta({
+        vehicle: $("chkVehicle")?.value || "",
+        plateStore: $("chkPlateStore")?.value || "",
+        notes: $("chkNotes")?.value || "",
+      });
+    });
+  });
+
+  $("btnChecklistWa")?.addEventListener("click", async () => {
+    const text = buildChecklistWhatsappText(getCurrentChecklistMeta());
+    await copyText(text);
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    showToast("Checklist copiado e aberto no WhatsApp!");
+  });
+
+  $("btnChecklistMd")?.addEventListener("click", async () => {
+    const md = buildChecklistMarkdown(getCurrentChecklistMeta());
+    await copyText(md);
+    showToast("Checklist em Markdown copiado!");
+  });
+
+  $("btnChecklistPdf")?.addEventListener("click", () => {
+    const printEl = $("printReport");
+    if (!printEl) return;
+    printEl.innerHTML = buildChecklistPrintHtml(getCurrentChecklistMeta());
+    window.print();
+  });
+
+  $("btnChecklistPng")?.addEventListener("click", () => {
+    try {
+      const { dataUrl, filename } = renderChecklistToPngDataUrl(getCurrentChecklistMeta());
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Imagem PNG do checklist baixada!");
+    } catch (err) {
+      showToast(`Erro ao gerar imagem: ${err.message}`);
+    }
+  });
+
   ["waModel", "waKmCity", "waFipe", "waGearbox"].forEach((id) => {
     $(id).addEventListener("input", updateWhatsappPreview);
     $(id).addEventListener("change", updateWhatsappPreview);
@@ -740,6 +836,7 @@ function init() {
     try {
       importBackupJson(await file.text());
       renderConfig();
+      renderChecklistMetaInputs();
       renderChecklist();
       renderSavedCars();
       showToast("Backup importado com sucesso!");
@@ -752,6 +849,7 @@ function init() {
   renderPlateState();
   renderStaticPlanTab();
   renderSavedCars();
+  renderChecklistMetaInputs();
   renderChecklist();
   updateWhatsappPreview();
   checkCloudflareHealth();

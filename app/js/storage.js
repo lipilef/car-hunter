@@ -8,6 +8,7 @@ import { DEFAULT_BUDGET } from "./data.js";
 const KEYS = {
   cars: "car_hunter_rs_saved_cars_v1",
   checklist: "car_hunter_rs_checklist_v1",
+  checklistMeta: "car_hunter_rs_checklist_meta_v1",
   settings: "car_hunter_rs_settings_v1",
   visionUsage: "car_hunter_rs_vision_usage_v1",
   visionCache: "car_hunter_rs_vision_cache_v1",
@@ -60,6 +61,21 @@ export function loadChecklistState() {
 
 export function saveChecklistState(state) {
   writeJson(KEYS.checklist, state);
+}
+
+export function loadChecklistMeta() {
+  return {
+    vehicle: "",
+    plateStore: "",
+    notes: "",
+    ...readJson(KEYS.checklistMeta, {}),
+  };
+}
+
+export function saveChecklistMeta(partial) {
+  const next = { ...loadChecklistMeta(), ...partial };
+  writeJson(KEYS.checklistMeta, next);
+  return next;
 }
 
 /* ========================= CONTROLE DE TOKENS / CACHE VISION ========================= */
@@ -195,6 +211,7 @@ export function exportBackupJson() {
       version: 1,
       savedCars: readJson(KEYS.cars, []),
       checklist: loadChecklistState(),
+      checklistMeta: loadChecklistMeta(),
       settings: { ...loadSettings(), geminiApiKey: "" }, // Não exporta chave de API por segurança
     },
     null,
@@ -206,6 +223,13 @@ export function importBackupJson(rawText) {
   const parsed = JSON.parse(rawText);
   if (Array.isArray(parsed.savedCars)) writeJson(KEYS.cars, parsed.savedCars);
   if (parsed.checklist && typeof parsed.checklist === "object") writeJson(KEYS.checklist, parsed.checklist);
+  if (parsed.checklistMeta && typeof parsed.checklistMeta === "object") {
+    saveChecklistMeta({
+      vehicle: String(parsed.checklistMeta.vehicle || ""),
+      plateStore: String(parsed.checklistMeta.plateStore || ""),
+      notes: String(parsed.checklistMeta.notes || ""),
+    });
+  }
   if (parsed.settings && typeof parsed.settings === "object") {
     const current = loadSettings();
     saveSettings({
